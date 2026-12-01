@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this research note and accompanying verification code."
+title: "Exponential identification regret bounds without monotone recalibration maps"
+type: software
+version: "0.1"
+date-released: 2026-12-02
+authors:
+  - family-names: Zhang
+    given-names: Jingkun
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+    affiliation: Independent Researcher
+repository-code: "https://github.com/kiritozjk/nonmonotone-identification-regret"
+abstract: "We answer the qualitative exponential-decay question of Li and Yang (2026), Section 6.2 problem 5, under their random-effects observation model but without shape constraints. For every common Borel output law, the posterior mean of any exactly observationally equivalent prior has excess risk at most 2^(-n/2). An inner-product kernel and classical Chebyshev approximation give the integrated upper bound. A binary parity construction gives an exact two-prior minimax lower bound (n+1)!/[4(n+1)^(n+1)] for non-atomic designs. The exact exponential base remains open. No finite-task learning rate, empirical climate-data validation, peer review or certified priority is claimed."

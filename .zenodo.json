@@ -1,0 +1,23 @@
+{
+  "title": "Exponential identification regret bounds without monotone recalibration maps",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We answer the qualitative exponential-decay question of Li and Yang (2026), Section 6.2 problem 5, under their random-effects observation model but without shape constraints. For every common Borel output law, the posterior mean of any exactly observationally equivalent prior has excess risk at most 2^(-n/2). An inner-product kernel and classical Chebyshev approximation give the integrated upper bound. A binary parity construction gives an exact two-prior minimax lower bound (n+1)!/[4(n+1)^(n+1)] for non-atomic designs. The exact exponential base remains open. No finite-task learning rate, empirical climate-data validation, peer review or certified priority is claimed.</p><p>ChatGPT assisted with the proof, checks and manuscript; AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0, original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "probability recalibration",
+    "empirical Bayes",
+    "identification regret",
+    "Chebyshev polynomials",
+    "moment matching"
+  ]
+}
