@@ -12,3 +12,11 @@ Problem source: X. Li and C. Yang, *Recalibrating Many Questions with Few Labels
 - SHA256SUMS: frozen payload hashes (excluding itself and ZIP).
 
 The upper bound concerns identification with the exact n-observation law known, not estimation of that law from finitely many tasks. ChatGPT assisted with the proof, checks and manuscript; AI systems are not scholarly authors. Original scholarly text CC BY 4.0; original code MIT, to the extent of rights held.
+
+## Published archive (2026-12-01)
+
+- Version DOI: [10.5281/zenodo.24724157](https://doi.org/10.5281/zenodo.24724157)
+- Concept DOI: 10.5281/zenodo.24724156
+- [GitHub v0.1](https://github.com/kiritozjk/nonmonotone-identification-regret/releases/tag/v0.1), immutable commit `32fed8c157b553b1953bb6067625010917bacce1`.
+- Actual Zenodo ZIP: 149591 bytes; MD5 `ec4795a4b5cf50581025a3475173d399`; SHA256 `c29ae3acae68ad109fa1163b4c9daf2c09251ae14bf0873bff002de7577ee2c9`; 12/12 exact tagged blob matches. No missing, extra or changed files.
+- Post-release DOI entry only; tagged README and SHA256SUMS unchanged.
