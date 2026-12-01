@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathcal R}
+\title{Exponential identification regret bounds\\without monotone recalibration maps}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 2, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li and Yang (2026, Section 6.2, problem 5) ask whether the identification regret of empirical-Bayes recalibration still decays exponentially when monotonicity is removed. For arbitrary jointly measurable random maps into \([0,1]\) and any common forecast-output distribution, we prove a uniform upper bound \(2^{-n/2}\) on the excess Brier risk of a posterior mean fitted to an exactly observationally equivalent prior, where \(n\) is the number of labels per task. The proof reduces an integrated tensor moment to a scalar polynomial of an inner-product kernel. A binary parity construction for non-atomic designs gives an exact two-prior minimax lower bound \((n+1)!/[4(n+1)^{n+1}]\). Thus exponential decay does not require monotonicity. The exact worst-case exponential base remains open.
+\end{abstract}
+
+\section{Model and theorem}
+We retain the random-effects observation model of Li and Yang \cite{ly}, but not their shape constraint. Fix a Borel probability measure \(\mu\) on \([0,1]\). A prior \(G\) is the law of a jointly measurable random path \(g:[0,1]\to[0,1]\). Conditional on the path, the \(n\) observed pairs \(D=((X_i,Y_i))_{i=1}^n\) are independent, with \(X_i\sim\mu\) and \(Y_i\mid X_i,g\sim\operatorname{Bern}(g(X_i))\). Write \(P_G^{(k)}\) for the joint law of \(k\) such observations, and \(a_G(p;D)\) for the posterior mean of \(g(p)\). The prediction argument \(p\sim\mu\) is independent of path and data.
+
+For a measurable decision rule \(a(D,p)\in[0,1]\), define its integrated squared risk as
+\[
+ R_n(a,G)=\E_G\int(a(D,p)-g(p))^2\,\mu(dp).
+\]
+The Bayes risk is \(R_n^*(G)=R_n(a_G,G)\). We use the exact-data-law identification regret of \cite[Section 4.1]{ly}, now over the enlarged class \(\mathcal G\) of all such path priors:
+\[
+ \R_n(G;\mathcal G)=\inf_a\ \sup_{\substack{H\in\mathcal G\\P_H^{(n)}=P_G^{(n)}}}
+ \{R_n(a,H)-R_n^*(H)\}.
+\]
+Here the rule may depend on the common law of \(D\), but not on which observationally equivalent prior is true. Our target is the population identification problem, not estimation of that law from finitely many tasks.
+
+\begin{theorem}\label{main}
+For \(n\geq1\) and arbitrary \(\mu\), if \(P_G^{(n)}=P_H^{(n)}\), then
+\begin{equation}\label{pair}
+ R_n(a_H,G)-R_n^*(G)
+ \leq\TV(P_G^{(n+1)},P_H^{(n+1)})\leq 2^{-n/2}.
+\end{equation}
+In particular, \(\R_n(G;\mathcal G)\leq\min\{1/4,2^{-n/2}\}\) for every \(G\). For every non-atomic \(\mu\),
+\begin{equation}\label{sandwich}
+ \frac{(n+1)!}{4(n+1)^{n+1}}
+ \leq \sup_{G\in\mathcal G}\R_n(G;\mathcal G)
+ \leq\min\{1/4,2^{-n/2}\}.
+\end{equation}
+The lower bound is the exact minimax excess risk for a specific pair of observationally equivalent binary-path priors. It also applies to a procedure seeing any finite number of independent tasks.
+\end{theorem}
+
+\section{Proof of the upper bound}
+The source's moment representation and squared-risk identity do not require ordered paths. The obstacle is instead the pointwise bound for the unidentified top moment. We use an integrated bound.
+
+Put \(f=2g-1\), so \(f(x)\in[-1,1]\). Represent the two priors on disjoint probability spaces and let \(\nu=G-H\) denote their signed difference on the disjoint union, expressed in terms of \(f\). Its mass is zero and its total variation norm is at most two. Define
+\[
+ A_k(x_1,\ldots,x_k)=\int\prod_{i=1}^k f(x_i)\,d\nu(f),
+ \qquad A_0=\nu(\text{whole space})=0.
+\]
+Joint measurability of the paths ensures measurability of these kernels. Observational equivalence gives \(A_k=0\), \(\mu^{\otimes k}\)-almost everywhere for \(1\leq k\leq n\). Indeed the data marginals agree, and the conditional mean of \(\prod_{i=1}^k(2Y_i-1)\) given the \(k\) features is exactly the corresponding prior product moment. Equality is only asserted almost everywhere, which suffices for all subsequent integrals.
+
+Define a scalar kernel on two paths,
+\[
+ K(f,h)=\int f(x)h(x)\,\mu(dx)\in[-1,1].
+\]
+By Fubini's theorem for the finite signed measures, since the integrands are bounded,
+\begin{equation}\label{tensor}
+ \iint K(f,h)^k\,d\nu(f)d\nu(h)
+   =\int A_k(x)^2\,d\mu^{\otimes k}(x)
+   \qquad(k\geq0).
+\end{equation}
+For \(k=0\), both sides are interpreted as the square of the signed mass. Thus every scalar moment in \eqref{tensor} through degree \(n\) vanishes.
+
+Set \(r=n+1\). The classical Chebyshev polynomial \(T_r(\cos t)=\cos(rt)\) has leading coefficient \(2^{r-1}\) and absolute value at most one on \([-1,1]\). Its normalized polynomial \(2^{1-r}T_r\) is monic, and subtracting it from the monomial \(z^r\) leaves a polynomial of degree at most \(n\). Applying \eqref{tensor} to those lower terms yields
+\begin{align}
+ \int A_r^2\,d\mu^{\otimes r}
+ &=\iint 2^{-n}T_r(K(f,h))\,d\nu(f)d\nu(h)\nonumber\\
+ &\leq 2^{-n}\|\nu\|_{\rm TV}^2
+ \leq 4\,2^{-n}. \label{moment}
+\end{align}
+Cauchy--Schwarz on the probability space \(\mu^{\otimes r}\) now bounds \(\int|A_r|\,d\mu^{\otimes r}\) by \(2\,2^{-n/2}\). This step is dimension-free and uses no shape or regularity of the paths.
+
+For \(r\) observed pairs, the joint density with respect to \(\mu^{\otimes r}\) times counting measure on label vectors \(y\in\{0,1\}^r\) is
+\[
+ 2^{-r}\int\prod_{i=1}^r[1+(2y_i-1)f(x_i)]\,dG(f).
+\]
+In the difference of the two densities all lower-degree products cancel almost everywhere. The only term left is \(2^{-r}A_r(x)\prod_i(2y_i-1)\). Summing its absolute value over label vectors and using \eqref{moment} gives
+\begin{equation}\label{tv}
+ \TV(P_G^{(r)},P_H^{(r)})=\tfrac12\int|A_r|\,d\mu^{\otimes r}
+ \leq 2^{-n/2},
+\end{equation}
+where total variation between probability laws is half their \(L^1\) distance.
+
+Since the law of \((D,p)\) agrees under the two priors, the left side of \eqref{tv} is also exactly \(\E_{D,p}|a_G(p;D)-a_H(p;D)|\), the integrated total variation of the next Bernoulli label. On data of common probability zero the versions of the conditional means are immaterial. The conditional-mean identity for squared loss gives
+\[
+ R_n(a_H,G)-R_n^*(G)
+ =\E_{D,p}(a_H-a_G)^2
+ \leq \E_{D,p}|a_H-a_G|.
+\]
+This proves \eqref{pair}. For each identified set, choose any representative prior and use its posterior mean; the same upper bound then holds for every member of that set. The alternative constant action \(1/2\) has excess risk at most \(1/4\).
+
+\section{Parity lower bound}
+If \(\mu\) is non-atomic, partition \([0,1]\) into \(r=n+1\) Borel cells of equal mass \(1/r\). Let \(g\) take a binary constant value on each cell. Under \(G_+\), the vector of \(r\) values is uniform among vectors of even parity; under \(G_-\), it is uniform among vectors of odd parity. Any proper subset of coordinates is uniform under either distribution: for a fixed assignment on \(k<r\) coordinates, exactly \(2^{r-k-1}\) completions have each parity. Thus the laws of \(n\) observed pairs coincide, including repetitions of feature cells.
+
+Let \(E\) be the event that the \(n\) training features visit distinct cells and the test feature is in the unique unvisited cell. On \(E\), the last bit is completely determined by the other bits and the parity; hence the two posterior means are opposite, zero and one. Off \(E\), the test cell has already been seen or at least two unknown bits remain. In the former case the two means agree with the observed bit; in the latter both are \(1/2\). The law of \((D,p)\) is the same for both priors. Therefore for every decision rule, the average of its two regrets is at least \(\Pr(E)/4\), since
+\[
+ \tfrac12\{a^2+(1-a)^2\}\geq1/4.
+\]
+The midpoint of the two posterior means attains equality in both regrets. This proves the exact minimax regret for the two-prior set, and gives a lower bound for the larger identified set. Independent uniform cell indices imply
+\[
+ \Pr(E)=\frac{r!}{r^r},\qquad
+ \frac{\Pr(E)}4\sim\frac{\sqrt{2\pi r}}4e^{-r}.
+\]
+This establishes \eqref{sandwich}. Other independent tasks give no help in distinguishing these priors because their complete training-data laws agree; for each target, under a fixed prior its oracle posterior mean is unaffected by the other tasks. Averaging the same two-prior lower bound over target tasks proves the finite-task assertion.
+
+\section{Implications and verification}
+The uniform upper bound holds for arbitrary output laws, including atoms. The lower construction requires a partition into \(n+1\) equal-mass cells, guaranteed for non-atomic laws. These bounds answer the qualitative exponential-decay question in \cite[Section 6.2, problem 5]{ly}. They do not identify the sharp exponential base or the original monotone-base conjecture, and do not imply a finite-task estimator with a uniform convergence rate over arbitrary measurable priors. Independence of the features from the path and conditional independence of observations are essential hypotheses of this proof.
+
+The accompanying standard-library Python script checks 24 finite exact rational examples of observational equivalence, overlap powers, tensor norms and posterior regret (including zero-likelihood patterns), five additional uniform-cell parity cases, and 3,030 rational-grid Chebyshev recurrence checks. These calculations corroborate the proof and are not a substitute for it. Classical Chebyshev and parity facts are not claimed new. The original moment and risk identities are credited to \cite{ly}. We make no claim of global priority, external peer review, or empirical climate-data validation. ChatGPT assisted with proof development, verification and writing; AI systems are not scholarly authors.
+
+\begin{thebibliography}{9}
+\bibitem{ly} X. Li and C. Yang.
+Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits.
+arXiv:2610.18488v1, 2026. Section 4.1, Proposition 4.4, Remark C.4 and Section 6.2, problem 5.
+\url{https://arxiv.org/abs/2610.18488}.
+\end{thebibliography}
+\end{document}

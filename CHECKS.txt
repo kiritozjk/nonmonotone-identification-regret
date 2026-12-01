@@ -1,0 +1,6 @@
+R16 v0.1, 2026-12-02
+Linux Python standard-library execution, seed 20261202:
+Exact equivalent-prior / overlap / posterior checks: 24; zero-likelihood count patterns: 418.
+Exact uniform-cell parity lower-bound checks: 5.
+Chebyshev recurrence/grid checks: 3030; all checks passed.
+The analytical proof establishes the result; finite rational checks are corroboration only. Zero-likelihood patterns count unweighted count vectors.
